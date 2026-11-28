@@ -1,6 +1,6 @@
 // Map import/export and browser autosave shared by the editor and the fight harness.
 (function (root) {
-  const STORAGE_KEY = 'sim.editor.map';
+  const STORAGE_KEY = 'sim.editor.map.v2';
 
   function normalize(m) {
     m.zones = m.zones || []; m.paths = m.paths || []; m.walls = m.walls || [];
@@ -20,7 +20,7 @@
   function toJson(map) { return JSON.stringify(map, null, 1); }
 
   function toJs(map) {
-    return "// Map data. Edit with sim/editor.html, then use Export .js to replace this file.\n" +
+    return "// Map data. Edit with editor.html, then use Export .js to replace this file.\n" +
       "(function (root, data) {\n" +
       "  if (typeof module === 'object' && module.exports) module.exports = data;\n" +
       "  else (root.SIM_MAPS = root.SIM_MAPS || {})[data.id] = data;\n" +

@@ -5,9 +5,9 @@
 
   let map = null, vis = null, view = { scale: 1, ox: 0, oy: 0 };
   const players = {
-    a: { label: 'A', color: '#f87171', name: 'Attacker', spot: 'a_main_mouth', facing: 'enemy', stance: 'pushing', weapon: 'vandal', shieldType: 'heavy', hp: 100,
+    a: { label: 'A', color: '#f87171', name: 'Attacker', spot: 'a_main', facing: 'enemy', stance: 'pushing', weapon: 'vandal', shieldType: 'heavy', hp: 100,
       skills: { aim: 14, reaction: 14, movement: 12, headshot: 12 }, conditions: [] },
-    b: { label: 'B', color: '#60a5fa', name: 'Defender', spot: 'a_default', facing: 'enemy', stance: 'holding', weapon: 'vandal', shieldType: 'heavy', hp: 100,
+    b: { label: 'B', color: '#60a5fa', name: 'Defender', spot: 'a_hell', facing: 'enemy', stance: 'holding', weapon: 'vandal', shieldType: 'heavy', hp: 100,
       skills: { aim: 14, reaction: 14, movement: 12, headshot: 12 }, conditions: [] }
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

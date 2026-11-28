@@ -1,4 +1,4 @@
-// Smoke tests for the combat engine and visibility. Run: node sim/tests/run.js
+// Smoke tests for the combat engine and visibility. Run: node tests/run.js
 const assert = require('assert');
 const cfg = require('../config.js'), Geo = require('../geometry.js'), C = require('../combat.js'), ascent = require('../maps/ascent.js');
 
@@ -59,8 +59,8 @@ test('ascent map is valid', () => {
   for (const p of ascent.paths) assert.ok(ids.has(p.a) && ids.has(p.b), 'path ' + p.a + '-' + p.b);
   for (const s of ascent.spots) assert.ok(ids.has(s.zone), 'spot zone ' + s.id);
   const vis = Geo.computeVisibility(ascent, cfg);
-  assert.strictEqual(vis.get('a_default', 'b_default'), false);
-  assert.strictEqual(vis.get('a_main_mouth', 'a_default'), true);
+  assert.strictEqual(vis.get('a_site', 'b_site'), false);
+  assert.strictEqual(vis.get('a_main', 'a_hell'), true);
 });
 
 console.log(passed + ' tests passed');

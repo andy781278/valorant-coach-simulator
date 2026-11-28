@@ -2,11 +2,9 @@
 
 Plain HTML/CSS/JS. No build step. Open the files directly in a browser.
 
+- `index.html`: fight test. Place two players, run a fight, read the dice log.
 - `editor.html`: map editor
-- `fight.html`: place two players, run a fight, read the dice log
-- `node sim/tests/run.js`: smoke tests (Node, no dependencies)
-
-The old real-time game (`index.html`, `main.js`) is unchanged.
+- `node tests/run.js`: smoke tests (Node, no dependencies)
 
 ## Files
 
@@ -41,20 +39,27 @@ Skills are 1-20. Modifier = `floor((skill - 10) / 2)`.
 
 Advantage = roll 2d20 keep high. Disadvantage = keep low. Having both cancels.
 
-## Making a map (Ascent)
+## Ascent data
 
-1. Open `editor.html`. It starts with the rough Ascent draft.
+- Coordinates use the official in-game minimap orientation: defenders left, attackers right, A top, B bottom. A minimap image fits the map with **Fit to map width**.
+- 22 callout positions (A Main, A Lobby, A Site, A Rafters, A Wine, A Garden, A Window, A Tree, Mid Top, Catwalk, Cubby, Courtyard, Mid Bottom, Market, Pizza, Link, B Main, B Lobby, B Site, Boathouse, both spawns) come from Riot's map data as served by valorant-api.com (`/v1/maps`), converted with that map's `xMultiplier`, `yMultiplier`, `xScalarToAdd`, `yScalarToAdd`.
+- Scale: 1 map unit = 0.1429 m (1000 units = 1 / 0.00007 game units).
+- Zone shapes, walls, boxes, and the extra spots (Generator, Hell, Heaven Rail, Market Door, B Stairs, etc.) are approximations placed around those points. Fix them in the editor over the minimap image.
+
+## Making a map
+
+1. Open `editor.html`. It starts with the Ascent data.
 2. **Choose image**: load a top-down Ascent image from your computer. It stays in the browser. Do not commit Riot images to the repo.
-3. Set opacity, then X / Y / Scale (or **Fit to map width**) so the image lines up. Or drag zones to fit the image.
+3. Set opacity, then **Fit to map width** (for the official minimap) or X / Y / Scale.
 4. Fix zones (drag corners), walls (draw with Wall tool, set height), spots (place where players stand).
 5. Click a spot to see what it can see. Use force yes/no on pairs the raycast gets wrong.
-6. **Export .js** and replace `sim/maps/ascent.js`, then commit. **Export .json** if you want plain JSON.
+6. **Export .js** and replace `maps/ascent.js`, then commit. **Export .json** if you want plain JSON.
 
-Work autosaves in the browser (localStorage). `fight.html` loads the editor's autosaved map by default.
+Work autosaves in the browser (localStorage). `index.html` loads the editor's autosaved map by default.
 
-## Limits of the draft
+## Limits
 
-- Ascent geometry is approximate, built from rectangles from memory of the layout. Orientation: defenders north, attackers south, A west, B east.
+- Zone shapes are rectangles placed around the real callout points. They are not traced from the real geometry.
 - Floors are not modeled, only walls. Use overrides for sight lines over/under platforms.
 - Cover is not directional: a spot's cover applies from every angle.
 - Visibility uses standing eye height only.
