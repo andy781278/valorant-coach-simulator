@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: #0e0f12; color: #e5e7eb; font: 13px system-ui, Segoe UI, Roboto, sans-serif; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 8px 10px; background: #17181d; border-bottom: 1px solid #2a2c33; }
+header .group { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+header a { color: #93c5fd; }
+.main { flex: 1; display: flex; min-height: 0; }
+canvas { flex: 1; min-width: 0; display: block; background: #15161b; }
+aside { width: 340px; overflow-y: auto; border-left: 1px solid #2a2c33; background: #121318; }
+aside section { padding: 10px 12px; border-bottom: 1px solid #23252b; }
+h3 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #9ca3af; }
+button, .filebtn { background: #262830; color: #e5e7eb; border: 1px solid #3a3d47; border-radius: 4px; padding: 4px 9px; cursor: pointer; font: inherit; }
+button:hover, .filebtn:hover { background: #30333d; }
+button.active { background: #2563eb; border-color: #2563eb; }
+button.primary { background: #16a34a; border-color: #16a34a; }
+.filebtn input { display: none; }
+input[type=number], input[type=text], select { background: #1d1f25; color: #e5e7eb; border: 1px solid #3a3d47; border-radius: 3px; padding: 3px 5px; font: inherit; }
+input[type=number] { width: 64px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+.field { display: grid; grid-template-columns: 90px 1fr; gap: 6px; align-items: center; margin: 4px 0; }
+.field input[type=text], .field select { width: 100%; }
+.hint { color: #9ca3af; font-size: 12px; margin: 4px 0; padding-left: 16px; }
+p.hint { padding-left: 0; }
+.vislist { max-height: 320px; overflow-y: auto; font-size: 12px; }
+.vislist .vrow { display: grid; grid-template-columns: 1fr 52px 98px; gap: 4px; align-items: center; padding: 2px 0; }
+.yes { color: #4ade80; } .no { color: #f87171; }
+
+/* fight harness */
+body.fight aside { width: 400px; }
+.players { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.player h4 { margin: 0 0 6px; }
+.player .field { grid-template-columns: 80px 1fr; }
+.player input[type=range] { width: 160px; vertical-align: middle; }
+.player input[type=number] { width: 70px; }
+.player.a h4 { color: #f87171; } .player.b h4 { color: #60a5fa; }
+.log { font: 12px ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+.log div { padding: 2px 0; border-bottom: 1px solid #1e2026; }
+.log .info { color: #9ca3af; } .log .ac { color: #c4b5fd; } .log .init { color: #fcd34d; }
+.log .miss { color: #9ca3af; } .log .hit { color: #fdba74; } .log .crit { color: #f87171; font-weight: bold; }
+.log .result { color: #4ade80; font-weight: bold; } .log .sep { color: #4b5563; }

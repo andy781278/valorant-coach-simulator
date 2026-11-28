@@ -2,37 +2,61 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Top‑Down Bomb (v9.2 • bomb pickup)</title>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<style>
-  html,body { height:100%; }
-  body { margin:0; background:#0e0f12; color:#fff; font-family:system-ui,Segoe UI,Roboto,sans-serif; overflow:hidden; }
-  #game { width:100vw; height:100vh; display:block; background:#15161b; }
-    #hud { position:absolute; top:10px; left:50%; transform:translateX(-50%); z-index:2; pointer-events:none; text-align:center; }
-    #timer { font-size:32px; font-weight:700; text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000; }
-    #score { font-size:20px; font-weight:600; text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000; }
-    #remaining { font-size:16px; text-shadow:1px 1px 0 #000,-1px 1px 0 #000,1px -1px 0 #000,-1px -1px 0 #000; }
-    #status { position:absolute; top:110px; left:50%; transform:translateX(-50%); z-index:2; pointer-events:none; font-size:14px; opacity:.9; }
-  #overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.85); z-index:3; }
-  #panel { text-align:center; }
-  button { padding:12px 18px; border-radius:10px; border:1px solid #444; background:#222; color:#fff; cursor:pointer; }
-  .small { opacity:.8; font-size:13px; }
-</style>
+<title>Fight Test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="sim.css">
 </head>
-<body>
- <canvas id="game"></canvas>
- <div id="hud">
-   <div id="timer"></div>
-   <div id="score"></div>
-   <div id="remaining"></div>
- </div>
- <div id="status"></div>
-<div id="overlay"><div id="panel">
-    <h2>Top‑Down Bomb Defusal (v9.2)</h2>
-  <div class="small">Defender spawn • anti‑stuck AI • wide doorways • 5v5 • A/B sites • 90s rounds</div>
-  <div class="small">Press <b>E</b> to toggle doorway highlights.</div>
-  <br/><button id="startBtn">Start Simulation</button>
-</div></div>
-<script src="main.js"></script>
+<body class="fight">
+<header>
+  <b>Fight Test</b>
+  <span class="group">
+    Map:
+    <button id="useBuiltin">Built-in Ascent</button>
+    <button id="useEditor">Map from editor</button>
+    <label class="filebtn">Import<input id="importFile" type="file" accept=".json,.js"></label>
+    <span id="mapName" class="hint"></span>
+  </span>
+  <span class="group">
+    Click map sets spot for:
+    <label><input type="radio" name="clickFor" value="a" checked> A</label>
+    <label><input type="radio" name="clickFor" value="b"> B</label>
+    <label><input type="checkbox" id="clickFacing"> facing instead</label>
+  </span>
+  <a href="editor.html">&larr; Editor</a>
+</header>
+<div class="main">
+  <canvas id="cv"></canvas>
+  <aside>
+    <section>
+      <div class="players">
+        <div class="player a" id="pa"></div>
+        <div class="player b" id="pb"></div>
+      </div>
+    </section>
+    <section>
+      <div class="row">
+        <label>Seed <input id="seed" type="number" value="1" style="width:90px"></label>
+        <label><input id="randomSeed" type="checkbox" checked> new seed each fight</label>
+      </div>
+      <div class="row">
+        <button class="primary" id="fight">Fight</button>
+        <button id="sim">Simulate 1000</button>
+        <button id="clear">Clear log</button>
+      </div>
+      <div id="simOut" class="hint"></div>
+    </section>
+    <section>
+      <h3>Dice log</h3>
+      <div id="log" class="log"></div>
+    </section>
+  </aside>
+</div>
+<script src="config.js"></script>
+<script src="geometry.js"></script>
+<script src="combat.js"></script>
+<script src="render.js"></script>
+<script src="maps/ascent.js"></script>
+<script src="mapio.js"></script>
+<script src="fight.js"></script>
 </body>
 </html>
